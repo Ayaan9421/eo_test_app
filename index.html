@@ -1,0 +1,59 @@
+<html>
+	<head>
+		<title>	Even Odd Finder App </title>
+		<style>
+			*{
+				text-align:center;
+				font-size:50px;
+			}
+			body{
+				background-color:azure;
+			}
+			h1 {	
+				background-color:black;
+				color:white;	
+				border-radius:20px;	
+				width: 70%;
+				margin:auto;
+			}			
+		</style>
+		
+	</head>
+	<body>
+		<h1> Even Odd Finder App </h1>
+		<br/>
+		<form onsubmit="find()">
+			<input type="number" id="num" placeholder="Enter integer" />
+			<br/><br/>	
+			<input type="submit"  value="Find Even/Odd"/>
+		</form>	
+
+		<h2 id="msg" /> 
+	
+	<script>
+		function find(){
+			event.preventDefault();
+			let num = document.getElementById("num");
+			let msg = document.getElementById("msg");
+			
+			if(num.value === "") {
+				alert("Please enter Integer!");
+				msg.innerHTML = "";
+				num.focus();
+				return;
+			}
+				
+			let n = parseInt(num.value);
+			if( n%2 === 0) {
+				msg.innerHTML = "Even";
+			}
+			else {
+				msg.innerHTML = "Odd";
+			}
+		}
+	
+	</script>	
+	</body>
+
+
+</html>
